@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasumi Site</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Lato:wght@300&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="fixed-header">
+        <div class="header-logo">Hasumi Site</div>
+
+        <ul class="nav-links">
+            <li><a href="#card-todo">Todo</a></li>
+            <li><a href="#card-search">Search</a></li>
+            <li><a href="#card-url">URL</a></li>
+            <li><a href="#card-diary">Diary</a></li>
+        </ul>
+
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <h1>A Site For Myself</h1>
+            <p class="subtitle">I made this site for me</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="grid-container">
+
+            <div class="card" id="card-todo">
+                <img src="image/30937167_s.jpg" alt="Todo List">
+                <div class="card-content">
+                    <h2 class="card-title">Todo List</h2>
+                    <p class="card-text">
+                        タスク管理アプリを起動する。
+                    </p>
+                    <a href="TODO/index.HTML" class="action-btn">始める</a>
+                </div>
+            </div>
+
+            <div class="card" id="card-search">
+                <img src="image/medium-shot-people-in-open-relationship_23-2151310244.avif" alt="Search">
+                <div class="card-content">
+                    <h2 class="card-title">Search</h2>
+                    <p class="card-text">
+                        エピソード検索アプリを起動する。
+                    </p>
+                    <a href="SEARCH/index.HTML" class="action-btn">始める</a>
+                </div>
+            </div>
+
+            <div class="card" id="card-url">
+                <img src="image/pngtree-website-url-rgb-color-icon-url-logo-line-vector-png-image_12735502.png" alt="URL">
+                <div class="card-content">
+                    <h2 class="card-title">URL</h2>
+                    <p class="card-text">
+                        URL保存アプリを起動する。
+                    </p>
+                    <a href="URL/index.HTML" class="action-btn">始める</a>
+                </div>
+            </div>
+
+            <div class="card" id="card-diary">
+                <img src="image/pexels-photo-273025.webp" alt="Diary">
+                <div class="card-content">
+                    <h2 class="card-title">Diary</h2>
+                    <p class="card-text">
+                        日記サイトを起動する。
+                    </p>
+                    <a href="DIARY/index.HTML" class="action-btn">始める</a>
+                </div>
+            </div>
+
+            <div class="card" id="card-translate">
+                <img src="image/deepl-logo-png_seeklogo-506973.png" alt="Translate">
+                <div class="card-content">
+                    <h2 class="card-title">Translate</h2>
+                    <p class="card-text">
+                        DeepLのサイトにとべる。
+                    </p>
+                    <a href="https://www.deepl.com/ja/translator" class="action-btn" target="_blank">始める</a>
+                </div>
+            </div>
+
+            <div class="card" id="card-coming-soon">
+                <img src="image/red-grunge-style-coming-soon-design_1017-26691.avif" alt="Coming soon">
+                <div class="card-content">
+                    <h2 class="card-title">Coming soon</h2>
+                    <p class="card-text">
+                        現在準備中です。
+                    </p>
+                    <a href="#" class="action-btn">準備中</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

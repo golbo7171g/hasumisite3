@@ -1,0 +1,278 @@
+/* --- 1. フォントの読み込み --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Lato:wght@300&display=swap');
+
+/* --- 2. 基本リセット --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background-color: #272727; /* 全体の背景色 */
+    color: #fff;
+}
+
+/* --- 3. 固定ヘッダー（ロゴとメニュー） --- */
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    
+    /* すりガラスのような半透明デザイン */
+    background-color: rgba(39, 39, 39, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* ロゴとメニューを左右に離す */
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+.header-logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+}
+
+/* --- 4. ナビゲーションメニュー（PC用） --- */
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: color 0.3s;
+    position: relative;
+}
+
+/* リンクの下線アニメーション */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #007BFF;
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* --- 5. ハンバーガーボタン（PCでは隠す） --- */
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* --- 6. ヒーローセクション（メイン画像） --- */
+header {
+    /* 背景画像設定 */
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('image/S__55934978.jpg'); /* ※ご自身の画像パス */
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 80vh;
+    min-height: 500px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 60px;
+}
+
+/* メインタイトルエリアのアニメーション */
+.header-content {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fluffyUp 2s ease-out 0.5s forwards;
+}
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    letter-spacing: 0.1em;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+header .subtitle {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+@keyframes fluffyUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 7. グリッドレイアウト --- */
+.grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    padding-bottom: 100px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* --- 8. カードのデザイン --- */
+.card {
+    background: #414141;
+    color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* 全体が浮く */
+}
+
+/* 画像の設定 */
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease; /* ズームの時間 */
+}
+
+/* ホバー時に画像をズーム */
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.card-text {
+    margin-bottom: 20px;
+    line-height: 1.5;
+    flex-grow: 1;
+    font-size: 0.95rem;
+    color: #ddd;
+}
+
+/* --- 9. ボタンのデザイン --- */
+.action-btn {
+    display: inline-block;
+    background-color: #007BFF;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-align: center;
+    transition: background 0.3s;
+    font-weight: bold;
+}
+
+.action-btn:hover {
+    background-color: #0056b3;
+}
+
+/* --- 10. スマホ対応（レスポンシブ） --- */
+@media (max-width: 768px) {
+    /* レイアウト調整 */
+    header h1 { font-size: 2.5rem; }
+    .grid-container { grid-template-columns: 1fr; }
+    
+    /* ハンバーガーを表示 */
+    .hamburger {
+        display: block;
+        z-index: 2000;
+    }
+
+    /* メニューをスライド式に変更 */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 60%;
+        background-color: rgba(39, 39, 39, 0.95); /* 濃い背景 */
+        backdrop-filter: blur(10px);
+        
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        
+        transform: translateX(100%); /* 画面外へ */
+        transition: transform 0.4s ease-in-out;
+        z-index: 1500;
+    }
+
+    .nav-links li {
+        margin: 30px 0;
+        opacity: 0; /* JSでフェードインさせる用 */
+    }
+
+    .nav-links a {
+        font-size: 1.5rem;
+    }
+
+    /* メニュー表示時のクラス */
+    .nav-active {
+        transform: translateX(0%);
+    }
+    
+    /* メニュー項目をふわっと出す */
+    .nav-active li {
+        opacity: 1;
+        transition: opacity 0.5s ease 0.3s;
+    }
+
+    /* ハンバーガーのアニメーション（×印） */
+    .toggle span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+    .toggle span:nth-child(2) { opacity: 0; }
+    .toggle span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+}

@@ -1,0 +1,162 @@
+:root {
+    --primary-green: #ffffff;
+    --light-green: #3b3b3b; 
+    --accent-green: #4caf50;
+    --text-color: #333;
+    --bg-color: #3b3b3b; 
+}
+
+/* 【重要】全ての要素の幅計算を「枠線まで含める」設定に変更 */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+header {
+    background-color: rgb(36, 36, 36);
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 3px solid var(--primary-green);
+}
+
+header h1 {
+    margin: 0;
+    color: var(--primary-green);
+    /* 念のため長いタイトルでも折り返すように設定 */
+    word-wrap: break-word; 
+}
+
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* 検索ボックス */
+.search-box {
+    background: rgb(36, 36, 36);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.input-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--primary-green);
+}
+
+.input-group input {
+    padding: 10px;
+    border: 1px solid rgb(177, 177, 177);
+    border-radius: 4px;
+    font-size: 1rem;
+    width: 100%; /* 幅を明示 */
+}
+
+.row {
+    display: flex;
+    gap: 1rem;
+}
+
+.row .input-group {
+    flex: 1;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-green);
+    color: rgb(49, 49, 49);
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    /* margin-topを追加して、上の要素との間隔を確保 */
+    margin-top: 1rem; 
+}
+
+button:hover {
+    background-color: var(--accent-green);
+}
+
+/* 結果表示エリア */
+#resultArea {
+    margin-top: 2rem;
+    background: rgb(177, 177, 177);
+    padding: 2rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--accent-green);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.hidden {
+    display: none;
+}
+
+.meta-info {
+    color: #666;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap; /* 重要：狭い画面で折り返す */
+}
+
+#resultImage {
+    max-width: 100%; /* 親要素からはみ出さないように制限 */
+    width: 300px;
+    height: auto; /* 高さを自動調整 */
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+#resultSummary {
+    flex: 1;
+    line-height: 1.6;
+    /* 非常に狭い画面での最小幅を確保 */
+    min-width: 200px; 
+}
+
+.error {
+    color: #d32f2f;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+/* --- スマホ用レスポンシブ設定 --- */
+@media (max-width: 600px) {
+    /* スマホでは余白を少し小さくして画面を有効活用 */
+    .search-box, #resultArea {
+        padding: 1.5rem 1rem;
+    }
+
+    /* SeasonとEpisodeを縦並びにする */
+    .row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* 画像をスマホ幅いっぱいに広げる */
+    #resultImage {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+}

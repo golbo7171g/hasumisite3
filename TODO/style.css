@@ -1,0 +1,176 @@
+/* --- 変数設定 (お手本と共通) --- */
+:root {
+    --primary-green: #ffffff;
+    --accent-green: #4caf50;
+    --bg-color: #3b3b3b;          /* 全体の背景（ダークグレー） */
+    --box-bg: rgb(36, 36, 36); /* 入力エリアの背景（グレー） */
+    --text-main: #333;
+    --text-light: #fff;
+}
+
+/* --- 基本設定 --- */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    color: var(--text-main);
+    box-sizing: border-box;
+    /* Flex設定を解除し、上から順に積むレイアウトに変更 */
+    display: block; 
+}
+
+/* お手本の <header> のような見た目を作るためのスタイル。
+   もしHTMLに <header> がなく .container 内に h1 がある場合でも
+   それっぽく見えるように調整しています。
+*/
+header, .header-area {
+    background-color: var(--box-bg);
+    padding:1.5rem;
+    text-align: center;
+    border-bottom: 3px solid var(--primary-green);
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--primary-green);
+    font-weight: bold;
+    text-align: center;
+}
+
+/* コンテナ（レイアウト枠） */
+.container {
+    width: 90%;
+    max-width: 600px; /* 少し広げました */
+    margin: 0 auto 2rem auto;
+    padding: 0 1rem;
+    
+    /* 元の白いカードスタイルをリセット */
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    border-top: none;
+}
+
+/* --- 入力エリア (お手本の .search-box を再現) --- */
+.input-area {
+    background: var(--box-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+    
+    display: flex;
+    gap: 10px;
+    flex-direction: column; /* スマホで見やすいよう縦並び基本に（横並びも可） */
+}
+
+/* PCサイズ以上なら横並びにする（任意） */
+@media (min-width: 480px) {
+    .input-area {
+        flex-direction: row;
+    }
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-green);
+}
+
+button#add-btn {
+    padding: 12px 24px;
+    background-color: var(--primary-green);
+    color: rgb(85, 85, 85);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+button#add-btn:hover {
+    background-color: var(--accent-green);
+}
+
+/* --- リストスタイル (お手本の #result
+
+/* --- リストスタイル (ここから下が足りていません) --- */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* ▼▼▼ ここが文字を見やすくしたカードデザイン ▼▼▼ */
+li {
+    background-color: #fff;
+    /* 左側の太い緑ボーダー */
+    border-left: 6px solid var(--accent-green);
+    border-bottom: none;
+    border-radius: 4px;
+    
+    margin-bottom: 1rem; /* カード同士の隙間 */
+    padding: 1.5rem;     /* 余白をたっぷり取る */
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    /* 文字の視認性アップ設定 */
+    font-size: 1.2rem;     /* 文字を大きく */
+    font-weight: bold;     /* 太字に */
+    color: #222;           /* くっきりした黒 */
+    line-height: 1.5;      /* 行間を広げる */
+    word-break: break-all; /* 長い文字も枠内に */
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* 完了したタスクのデザイン */
+li.completed {
+    border-left-color: #aaa;   /* 緑線をグレーに */
+    background-color: #e0e0e0; /* 背景を濃いグレーに */
+    color: #777;               /* 文字を薄く */
+}
+
+li.completed span {
+    text-decoration: line-through;
+    font-weight: normal;       /* 完了したら太字解除 */
+    color: inherit;
+}
+
+/* --- 削除ボタン --- */
+.delete-btn {
+    background-color: transparent;
+    border: 1px solid #e57373;
+    color: #e57373;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: normal;
+    transition: all 0.3s;
+    margin-left: 15px;
+    flex-shrink: 0; /* ボタンが押しつぶされないように */
+}
+
+.delete-btn:hover {
+    background-color: #e57373;
+    color: white;
+}
